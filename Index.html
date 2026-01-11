@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:#fff;
+  text-align:center;
+}
+.screen{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.hidden{display:none;}
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff4d6d;
+  font-size:1rem;
+  margin-top:15px;
+  cursor:pointer;
+}
+.message-box{
+  background:rgba(0,0,0,0.35);
+  padding:15px;
+  border-radius:15px;
+  margin-top:15px;
+  max-width:320px;
+  line-height:1.6;
+}
+.photo-row{
+  display:flex;
+  gap:12px;
+  margin:15px 0;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.photo-row img{
+  width:100px;
+  height:100px;
+  object-fit:cover;
+  border-radius:15px;
+  border:3px solid #fff;
+}
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:1.6rem;
+  animation:fall 6s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* Cute game */
+.hearts-area{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:10px;
+}
+.heart-btn{
+  background:#fff;
+  color:#ff4d6d;
+  padding:12px 16px;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:1.4rem;
+  box-shadow:0 6px 14px rgba(0,0,0,.15);
+  transition:transform .1s;
+}
+.heart-btn:active{ transform:scale(0.95); }
+</style>
+</head>
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC (change to your Tamil love song link) -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_8a1d0b2a76.mp3">
+</audio>
+
+<!-- STAGE 1 -->
+<div class="screen" id="stage1">
+  <h1>🎂 Happy Birthday Sammukuttyy 💖</h1>
+  <p>I made this only for you, my love 💕</p>
+  <button onclick="next(1)">Start Surprise 🎁</button>
+</div>
+
+<!-- STAGE 2 : PHOTOS -->
+<div class="screen hidden" id="stage2">
+  <h2>💞 My Beautiful Sammukuttyy</h2>
+
+  <!-- 📸 ADD YOUR 3 PHOTOS HERE -->
+  <div class="photo-row">
+    <img src="PHOTO1.jpg" alt="">
+    <img src="PHOTO2.jpg" alt="">
+    <img src="PHOTO3.jpg" alt="">
+  </div>
+
+  <div class="message-box">
+    You are the most precious part of my life 💖<br>
+    Every smile of yours is my happiness 😘<br><br>
+    Happy Birthday my angel 🎉<br>
+    — Vinoth 💗
+  </div>
+
+  <button onclick="next(2)">Something Cute For You 💕</button>
+</div>
+
+<!-- STAGE 3 : CUTE HEART-TAP GAME -->
+<div class="screen hidden" id="stage3">
+  <h2>💗 Tap My Hearts For You</h2>
+  <p>Tap each heart to reveal a sweet message 😘</p>
+
+  <div class="hearts-area" id="heartsArea"></div>
+
+  <div class="message-box" id="cuteMsg">Your first message is waiting…</div>
+
+  <button id="toStage4" class="hidden" onclick="next(3)">Read My Heart 💌</button>
+</div>
+
+<!-- STAGE 4 : EMOTIONAL MESSAGE -->
+<div class="screen hidden" id="stage4">
+  <h2>💌 For You, My Love</h2>
+
+  <div class="message-box">
+    I know sometimes you feel pain, tired and alone 🤍<br><br>
+    I’m sorry I’m not always beside you 😔<br>
+    But my heart is always hugging you 🤗<br><br>
+    During your hard days, during your period time,<br>
+    I wish I could take all your pain away 💖<br><br>
+    You are mine… today… tomorrow… forever 💍
+  </div>
+
+  <button onclick="next(4)">Final Surprise 🎁</button>
+</div>
+
+<!-- STAGE 5 : END -->
+<div class="screen hidden" id="stage5">
+  <h2>🎉 I Love You Forever Sammukuttyy 💖</h2>
+
+  <div class="message-box">
+    I miss you thangoo… 😘<br>
+    ummaawwhh 💋<br><br>
+    Always yours,<br>
+    <b>Vinoth ❤️</b>
+  </div>
+
+  <button onclick="restart()">Play Again 💗</button>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("stage"+n).classList.add("hidden");
+  document.getElementById("stage"+(n+1)).classList.remove("hidden");
+  hearts();
+}
+
+function restart(){
+  document.getElementById("stage5").classList.add("hidden");
+  document.getElementById("stage1").classList.remove("hidden");
+}
+
+/* 💕 Cute Heart Game */
+const cuteMessages = [
+  "You are my favorite person in this world 💖",
+  "Even on your hard days, I love you more 🤍",
+  "Your smile is my peace 😘",
+  "I wish I could hold you right now 🤗",
+  "Forever with you, my Sammukuttyy 💍"
+];
+
+let revealed = 0;
+
+function buildCuteGame(){
+  const area = document.getElementById("heartsArea");
+  area.innerHTML = "";
+  revealed = 0;
+  cuteMessages.forEach((_,i)=>{
+    const btn = document.createElement("div");
+    btn.className = "heart-btn";
+    btn.innerText = "💗";
+    btn.onclick = ()=>{
+      btn.innerText = "💖";
+      btn.style.pointerEvents = "none";
+      document.getElementById("cuteMsg").innerText = cuteMessages[i];
+      revealed++;
+      hearts();
+      if(revealed === cuteMessages.length){
+        document.getElementById("toStage4").classList.remove("hidden");
+      }
+    };
+    area.appendChild(btn);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", buildCuteGame);
+
+/* 💖 Falling hearts */
+function hearts(){
+  for(let i=0;i<10;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText=["💖","🎉","🎂","🌹","💗"][Math.floor(Math.random()*5)];
+    h.style.left=Math.random()*90+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
